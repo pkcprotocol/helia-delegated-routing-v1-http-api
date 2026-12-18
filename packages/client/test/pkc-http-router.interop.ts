@@ -60,7 +60,17 @@ describe('pkc-http-router accepts and serves what provide() announces', () => {
 
   async function getProviders (cid: CID): Promise<ProvidersResponse | undefined> {
     const res = await fetch(`${routerUrl}/routing/v1/providers/${cid}`, { headers: { accept: 'application/json' } })
-    return res.status === 200 ? res.json() : undefined
+
+    if (res.status === 404) {
+      // the router's answer for a CID with no providers
+      return undefined
+    }
+
+    if (res.status !== 200) {
+      throw new Error(`provider lookup failed with status ${res.status}: ${await res.text()}`)
+    }
+
+    return res.json()
   }
 
   async function createNode (privateKey: PrivateKey, announce: string[]): Promise<Libp2p<{ routing: ReturnType<ReturnType<typeof delegatedRoutingV1HttpApiClientContentRouting>> }>> {

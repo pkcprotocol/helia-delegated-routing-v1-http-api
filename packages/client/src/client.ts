@@ -474,9 +474,10 @@ export class DelegatedRoutingV1HttpApiClient implements DelegatedRoutingV1HttpAp
     // after creating its services, and the node's addresses change
     const privateKey = this.#getPrivateKey()
     const peerId = peerIdFromPrivateKey(privateKey).toString()
-    const addrs = addrsForProviderRecord(this.components.addressManager?.getAddresses().map((ma) => ma.toString()) ?? [], peerId)
 
     for (let i = 0; i < keys.length; i += PROVIDE_BATCH_SIZE) {
+      // read for every request: the addresses can change while an earlier one is in flight
+      const addrs = addrsForProviderRecord(this.components.addressManager?.getAddresses().map((ma) => ma.toString()) ?? [], peerId)
       const body = await signedProvidersBody({
         peerId,
         addrs,
@@ -535,8 +536,16 @@ export class DelegatedRoutingV1HttpApiClient implements DelegatedRoutingV1HttpAp
       this.logResponse(res)
       this.log('putProviders PUT %s %d', resource, res.status)
 
-      // drained so the connection can be reused
-      const text = await raceSignal(res.text(), signal).catch(() => '')
+      // drained so the connection can be reused; a body that cannot be read
+      // only costs the error message its text, but an abort or timeout while
+      // reading it still fails the call
+      const text = await raceSignal(res.text(), signal).catch((err: unknown) => {
+        if (signal.aborted) {
+          throw err
+        }
+
+        return ''
+      })
 
       if (!res.ok) {
         throw new BadResponseError(`PUT providers response had status ${res.status}: ${text.slice(0, 200)}`)
