@@ -1,15 +1,15 @@
 {
-  "name": "@helia/delegated-routing-v1-http-api-client",
+  "name": "@pkcprotocol/delegated-routing-v1-http-api-client",
   "version": "9.0.3",
   "description": "A Delegated Routing V1 HTTP API client",
   "license": "Apache-2.0 OR MIT",
-  "homepage": "https://github.com/ipfs/helia-delegated-routing-v1-http-api/tree/main/packages/client#readme",
+  "homepage": "https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/tree/pkc/packages/client#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ipfs/helia-delegated-routing-v1-http-api.git"
+    "url": "git+https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api.git"
   },
   "bugs": {
-    "url": "https://github.com/ipfs/helia-delegated-routing-v1-http-api/issues"
+    "url": "https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/issues"
   },
   "publishConfig": {
     "access": "public",

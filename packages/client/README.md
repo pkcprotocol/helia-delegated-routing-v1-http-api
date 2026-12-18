@@ -1,10 +1,25 @@
+> [!NOTE]
+> **This is the pkcprotocol build of the Delegated Routing V1 HTTP API client**, published as [`@pkcprotocol/delegated-routing-v1-http-api-client`](https://www.npmjs.com/package/@pkcprotocol/delegated-routing-v1-http-api-client). Only `packages/client` is published from this fork.
+>
+> Why it exists: [pkc-js](https://github.com/pkcprotocol/pkc-js) hosts communities on a Helia node, and that node has to announce the blocks it serves to delegated HTTP routers, the way Kubo does. Upstream's content router finds providers but its `provide()` does nothing, so a Helia node cannot announce itself ([pkc-js#708](https://github.com/pkcprotocol/pkc-js/issues/708)).
+>
+> Branches: `pkc` (default) is an upstream release tag plus the patches below. `main` follows upstream untouched.
+>
+> Rules: every patch is also proposed upstream, and is dropped here once an upstream release has it. Versions are `<upstream>-pkc.<n>`, and a new one is published to npm on every push to `pkc` that changes more than Markdown.
+>
+> | Patch | Upstream |
+> |---|---|
+> | (none yet) | |
+>
+> Bugs in this build: [pkcprotocol/helia-delegated-routing-v1-http-api issues](https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/issues).
+
 <p align="center">
   <a href="https://github.com/ipfs/helia" title="Helia">
     <img src="https://raw.githubusercontent.com/ipfs/helia/main/assets/helia.png" alt="Helia logo" width="300" />
   </a>
 </p>
 
-# @helia/delegated-routing-v1-http-api-client
+# @pkcprotocol/delegated-routing-v1-http-api-client
 
 [![ipfs.tech](https://img.shields.io/badge/project-IPFS-blue.svg?style=flat-square)](https://ipfs.tech)
 [![Discuss](https://img.shields.io/discourse/https/discuss.ipfs.tech/posts.svg?style=flat-square)](https://discuss.ipfs.tech)
@@ -35,7 +50,7 @@ A client implementation of the IPFS [Delegated Routing V1 HTTP API](https://spec
 ## Example
 
 ```typescript
-import { delegatedRoutingV1HttpApiClient } from '@helia/delegated-routing-v1-http-api-client'
+import { delegatedRoutingV1HttpApiClient } from '@pkcprotocol/delegated-routing-v1-http-api-client'
 import { CID } from 'multiformats/cid'
 import { defaultLogger } from '@libp2p/logger'
 
@@ -57,7 +72,7 @@ The client can be configured as a libp2p service, this will enable it as both a 
 ## Example
 
 ```typescript
-import { delegatedRoutingV1HttpApiClient } from '@helia/delegated-routing-v1-http-api-client'
+import { delegatedRoutingV1HttpApiClient } from '@pkcprotocol/delegated-routing-v1-http-api-client'
 import { createLibp2p } from 'libp2p'
 import { peerIdFromString } from '@libp2p/peer-id'
 
@@ -101,7 +116,7 @@ The filter options be set globally, by passing them to the client constructor, o
 ## Example
 
 ```typescript
-import { delegatedRoutingV1HttpApiClient } from '@helia/delegated-routing-v1-http-api-client'
+import { delegatedRoutingV1HttpApiClient } from '@pkcprotocol/delegated-routing-v1-http-api-client'
 import { createLibp2p } from 'libp2p'
 import { peerIdFromString } from '@libp2p/peer-id'
 import { defaultLogger } from '@libp2p/logger'
@@ -127,7 +142,7 @@ for await (const prov of client.getProviders(CID.parse('bafy'), {
 # Install
 
 ```console
-$ npm i @helia/delegated-routing-v1-http-api-client
+$ npm i @pkcprotocol/delegated-routing-v1-http-api-client
 ```
 
 ## Browser `<script>` tag
@@ -135,7 +150,7 @@ $ npm i @helia/delegated-routing-v1-http-api-client
 Loading this module through a script tag will make its exports available as `HeliaDelegatedRoutingV1HttpApiClient` in the global namespace.
 
 ```html
-<script src="https://unpkg.com/@helia/delegated-routing-v1-http-api-client/dist/index.min.js"></script>
+<script src="https://unpkg.com/@pkcprotocol/delegated-routing-v1-http-api-client/dist/index.min.js"></script>
 ```
 
 # API Docs

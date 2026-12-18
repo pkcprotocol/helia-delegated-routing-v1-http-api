@@ -1,3 +1,18 @@
+> [!NOTE]
+> **This is the pkcprotocol build of the Delegated Routing V1 HTTP API client**, published as [`@pkcprotocol/delegated-routing-v1-http-api-client`](https://www.npmjs.com/package/@pkcprotocol/delegated-routing-v1-http-api-client). Only `packages/client` is published from this fork.
+>
+> Why it exists: [pkc-js](https://github.com/pkcprotocol/pkc-js) hosts communities on a Helia node, and that node has to announce the blocks it serves to delegated HTTP routers, the way Kubo does. Upstream's content router finds providers but its `provide()` does nothing, so a Helia node cannot announce itself ([pkc-js#708](https://github.com/pkcprotocol/pkc-js/issues/708)).
+>
+> Branches: `pkc` (default) is an upstream release tag plus the patches below. `main` follows upstream untouched.
+>
+> Rules: every patch is also proposed upstream, and is dropped here once an upstream release has it. Versions are `<upstream>-pkc.<n>`, and a new one is published to npm on every push to `pkc` that changes more than Markdown.
+>
+> | Patch | Upstream |
+> |---|---|
+> | (none yet) | |
+>
+> Bugs in this build: [pkcprotocol/helia-delegated-routing-v1-http-api issues](https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/issues).
+
 <p align="center">
   <a href="https://github.com/ipfs/helia" title="Helia">
     <img src="https://raw.githubusercontent.com/ipfs/helia/main/assets/helia.png" alt="Helia logo" width="300" />

@@ -6,7 +6,7 @@
  * @example
  *
  * ```typescript
- * import { delegatedRoutingV1HttpApiClient } from '@helia/delegated-routing-v1-http-api-client'
+ * import { delegatedRoutingV1HttpApiClient } from '@pkcprotocol/delegated-routing-v1-http-api-client'
  * import { CID } from 'multiformats/cid'
  * import { defaultLogger } from '@libp2p/logger'
  *
@@ -28,7 +28,7 @@
  * @example
  *
  * ```typescript
- * import { delegatedRoutingV1HttpApiClient } from '@helia/delegated-routing-v1-http-api-client'
+ * import { delegatedRoutingV1HttpApiClient } from '@pkcprotocol/delegated-routing-v1-http-api-client'
  * import { createLibp2p } from 'libp2p'
  * import { peerIdFromString } from '@libp2p/peer-id'
  *
@@ -74,7 +74,7 @@
  * @example
  *
  * ```typescript
- * import { delegatedRoutingV1HttpApiClient } from '@helia/delegated-routing-v1-http-api-client'
+ * import { delegatedRoutingV1HttpApiClient } from '@pkcprotocol/delegated-routing-v1-http-api-client'
  * import { createLibp2p } from 'libp2p'
  * import { peerIdFromString } from '@libp2p/peer-id'
  * import { defaultLogger } from '@libp2p/logger'
