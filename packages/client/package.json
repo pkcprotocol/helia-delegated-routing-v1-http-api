@@ -1,6 +1,6 @@
 {
   "name": "@pkcprotocol/delegated-routing-v1-http-api-client",
-  "version": "9.0.3",
+  "version": "9.0.3-pkc.1",
   "description": "A Delegated Routing V1 HTTP API client",
   "license": "Apache-2.0 OR MIT",
   "homepage": "https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/tree/pkc/packages/client#readme",
