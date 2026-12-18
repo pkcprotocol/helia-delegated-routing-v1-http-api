@@ -9,7 +9,7 @@
 >
 > | Patch | Upstream |
 > |---|---|
-> | Implement `provide()`: signed provider records, 100 per request | upstream PR to come |
+> | Implement `provide()`: signed provider records, 100 per request | [#211](https://github.com/ipfs/helia-delegated-routing-v1-http-api/pull/211), opt-in there |
 >
 > Bugs in this build: [pkcprotocol/helia-delegated-routing-v1-http-api issues](https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/issues).
 
