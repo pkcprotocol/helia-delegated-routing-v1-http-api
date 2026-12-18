@@ -9,7 +9,7 @@
 >
 > | Patch | Upstream |
 > |---|---|
-> | (none yet) | |
+> | Implement `provide()`: signed provider records, 100 per request | upstream PR to come |
 >
 > Bugs in this build: [pkcprotocol/helia-delegated-routing-v1-http-api issues](https://github.com/pkcprotocol/helia-delegated-routing-v1-http-api/issues).
 
@@ -87,6 +87,39 @@ const libp2p = await createLibp2p({
 
 // later this will use the configured HTTP gateway
 await libp2p.peerRouting.findPeer(peerIdFromString('QmFoo'))
+```
+
+### Providing
+
+When the client runs as a libp2p service, `contentRouting.provide(cid)`
+announces the node to the router as a provider of the CID, with the signed
+records Kubo sends: `PUT /routing/v1/providers/`, schema `bitswap`, protocol
+`transport-bitswap`, AdvisoryTTL 24h, signed with the node's private key. The
+records carry the node's public addresses, or when it has none its interface
+addresses with the IP unspecified, for the router to fill in. CIDs provided in
+the same tick share requests of up to 100 CIDs each.
+
+Nothing is announced unless `provide` is called, and nothing is announced
+again by itself: routers keep a record for a limited time (often 24 hours), so
+call `provide` again before then for content that is still served.
+
+## Example
+
+```typescript
+import { delegatedRoutingV1HttpApiClientContentRouting } from '@pkcprotocol/delegated-routing-v1-http-api-client'
+import { createLibp2p } from 'libp2p'
+import { CID } from 'multiformats/cid'
+
+const libp2p = await createLibp2p({
+  // other config here
+  services: {
+    delegatedRouting: delegatedRoutingV1HttpApiClientContentRouting({
+      url: 'https://example.org'
+    })
+  }
+})
+
+await libp2p.contentRouting.provide(CID.parse('QmFoo'))
 ```
 
 ### Caching
