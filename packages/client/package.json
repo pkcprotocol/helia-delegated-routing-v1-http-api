@@ -137,6 +137,7 @@
     "test:firefox": "aegir test -t browser -- --browser firefox",
     "test:firefox-webworker": "aegir test -t webworker -- --browser firefox",
     "test:node": "aegir test -t node --cov",
+    "test:pkc-http-router": "bash scripts/setup-pkc-http-router.sh && aegir test -t node -f test/pkc-http-router.interop.ts",
     "release": "aegir release"
   },
   "dependencies": {
@@ -161,6 +162,7 @@
     "aegir": "^48.0.4",
     "body-parser": "^2.2.2",
     "it-all": "^3.0.11",
+    "libp2p": "3.5.6",
     "wherearewe": "^2.0.1"
   },
   "sideEffects": false

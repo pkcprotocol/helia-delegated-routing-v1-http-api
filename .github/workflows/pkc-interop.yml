@@ -1,0 +1,30 @@
+# Runs the client's interop test against pkc-http-router (packages/client/test/pkc-http-router.interop.ts), a router
+# that verifies the provider records provide() signs. Upstream's workflow (js-test-and-release.yml) runs the rest.
+name: pkc-http-router interop
+
+on:
+  push:
+    branches:
+      - pkc
+    paths-ignore:
+      - '**/*.md'
+  pull_request:
+    branches:
+      - pkc
+  workflow_dispatch:
+
+jobs:
+  interop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # pkc-http-router requires Node 24
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        working-directory: packages/client
+      - run: npm run test:pkc-http-router
+        working-directory: packages/client
