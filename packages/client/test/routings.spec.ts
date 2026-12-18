@@ -127,8 +127,22 @@ describe('libp2p content-routing', () => {
 
   it('should provide without error', async () => {
     const cid = CID.parse('QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn')
+    // provider records are signed with the node's key, which libp2p passes to its services
+    const providing = delegatedRoutingV1HttpApiClientContentRouting({
+      url: new URL(serverUrl),
+      cacheTTL: 0
+    })({
+      logger: defaultLogger(),
+      privateKey: await generateKeyPair('Ed25519')
+    })
+    await start(providing)
 
-    await expect(routing.provide(cid)).to.eventually.be.undefined()
+    try {
+      await expect(providing.provide(cid)).to.eventually.be.undefined()
+    } finally {
+      await stop(providing)
+      await (await fetch(`${serverUrl}/reset-provider-puts`)).text()
+    }
   })
 
   it('should put ipns records', async () => {
