@@ -113,7 +113,9 @@ jobs:
           TAGGED: ${{ steps.next.outputs.tagged }}
         run: |
           set -euo pipefail
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          # without --no-workspaces-update npm also rewrites the interop package's dependency on the client and
+          # installs it, which fails: the new version is not on npm yet
+          npm version "$VERSION" --no-git-tag-version --allow-same-version --no-workspaces-update
           if [ "$TAGGED" != "true" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
